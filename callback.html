@@ -1,1 +1,30 @@
-
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉGESTUDIO · Conectando TikTok</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#111;color:#eee;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;text-align:center}
+  a{color:#25f4ee}
+</style>
+</head>
+<body>
+<div>
+  <h2>Conectando tu cuenta de TikTok con ÉGESTUDIO…</h2>
+  <p id="msg">Un momento, te estamos devolviendo a la app.</p>
+  <p><a id="link" href="#">Si no pasa nada, toca aquí</a></p>
+</div>
+<script>
+  // Reenvía code, state, error, etc. a ÉGESTUDIO en tu PC (localhost:8000)
+  var destino = "http://localhost:8000/api/tiktok/callback" + window.location.search;
+  document.getElementById("link").href = destino;
+  if (!window.location.search) {
+    document.getElementById("msg").textContent = "No llegó ningún código de TikTok. Vuelve a ÉGESTUDIO e intenta conectar otra vez.";
+  } else {
+    window.location.replace(destino);
+  }
+</script>
+</body>
+</html>
